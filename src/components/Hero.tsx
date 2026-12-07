@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Utensils, Calendar, MapPin, Clock, Phone, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { SmartVideo } from './SmartVideo';
 
 interface HeroProps {
   onOpenMenu: () => void;
@@ -22,22 +23,25 @@ export const Hero: React.FC<HeroProps> = ({
       aria-labelledby="hero-main-title"
       className="relative min-h-screen min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#0C0A08] pt-24 sm:pt-36 pb-8 sm:pb-12"
     >
-      {/* Cinematic Background Image Container */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-        <motion.img
-          initial={{ scale: 1.1, opacity: 0.8 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-          src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=85&w=2000&auto=format&fit=crop"
-          alt="Single origin espresso extraction in ceramic cup on dark warm timber"
-          className="w-full h-full object-cover object-center brightness-[0.52] contrast-[1.12]"
-          loading="eager"
+      {/* Cinematic Background Video Container */}
+      <motion.div
+        initial={{ scale: 1.06, opacity: 0.8 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
+      >
+        <SmartVideo
+          src="/videos/gustovideo.mp4"
+          poster="/images/gusto-latte-pour.jpg"
+          ariaLabel="Gusto Coffee barista craft and evening coffee bar atmosphere"
+          eager
+          className="w-full h-full object-cover object-center brightness-[0.55] contrast-[1.1]"
         />
         {/* Editorial Lighting Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-[#0C0A08]/65 to-[#0C0A08]/85 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0A08]/95 via-[#0C0A08]/65 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(12,10,8,0.75),transparent_75%)] pointer-events-none" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-[#0C0A08]/60 to-[#0C0A08]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0A08]/90 via-[#0C0A08]/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(12,10,8,0.72),transparent_75%)] pointer-events-none" />
+      </motion.div>
 
       {/* Main Editorial Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full my-auto">
@@ -147,15 +151,15 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.2 }}
               className="group p-3.5 sm:p-4 rounded-xl bg-[#14110E]/80 hover:bg-[#1C1713] border border-[#29231D] transition-colors flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59853]"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[#1C1713] flex items-center justify-center border border-[#29231D] text-[#C59853] shrink-0 group-hover:scale-105 transition-transform">
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] uppercase tracking-wider text-[#D5C9B3]/70 font-sans block">
                     {t('hero.locationLabel', 'Manzil')}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block group-hover:text-[#DDB475] transition-colors truncate max-w-[220px] sm:max-w-none">
+                  <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block group-hover:text-[#DDB475] transition-colors truncate">
                     {t('hero.locationValue', "Xonqa tumani, Xalqlar do'stligi ko'chasi, 3")}
                   </span>
                 </div>
@@ -167,16 +171,16 @@ export const Hero: React.FC<HeroProps> = ({
             <motion.div
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              className="p-3.5 sm:p-4 rounded-xl bg-[#14110E]/80 border border-[#29231D] flex items-center gap-3"
+              className="p-3.5 sm:p-4 rounded-xl bg-[#14110E]/80 border border-[#29231D] flex items-center gap-3 min-w-0"
             >
               <div className="w-8 h-8 rounded-lg bg-[#1C1713] flex items-center justify-center border border-[#29231D] text-[#C59853] shrink-0">
                 <Clock className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[10px] uppercase tracking-wider text-[#D5C9B3]/70 font-sans block">
                   {t('hero.currentLotLabel', 'Ish tartibi')}
                 </span>
-                <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block">
+                <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block truncate">
                   {t('hero.hoursValue', 'Har kuni 8:00 AM — 2:00 AM')}
                 </span>
               </div>
@@ -190,15 +194,15 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.2 }}
               className="group p-3.5 sm:p-4 rounded-xl bg-[#14110E]/80 hover:bg-[#1C1713] border border-[#29231D] transition-colors flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59853]"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[#1C1713] flex items-center justify-center border border-[#29231D] text-[#C59853] shrink-0 group-hover:scale-105 transition-transform">
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] uppercase tracking-wider text-[#D5C9B3]/70 font-sans block">
                     {t('hero.phoneLabel', 'Telefon aloqasi')}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block group-hover:text-[#DDB475] transition-colors">
+                  <span className="text-xs sm:text-sm text-[#FCFAF7] font-medium block group-hover:text-[#DDB475] transition-colors truncate">
                     +998 (93) 287-54-84
                   </span>
                 </div>

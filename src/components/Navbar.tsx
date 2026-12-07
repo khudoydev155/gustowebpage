@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
           href="#"
           id="brand-logo"
           aria-label="Gusto Coffee Home"
-          className="group flex items-center gap-2.5 sm:gap-3.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C59853]"
+          className="group flex items-center gap-2.5 sm:gap-3.5 shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C59853]"
         >
           <div className="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <img
@@ -85,20 +85,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
             <span className="font-serif text-lg sm:text-2xl tracking-[0.16em] text-[#F5F1EA] font-semibold transition-colors duration-300 group-hover:text-[#DDB475] leading-none">
               GUSTO
             </span>
-            <span className="text-[8px] sm:text-[9px] tracking-[0.32em] text-[#D5C9B3]/80 font-sans uppercase font-medium mt-0.5">
+            <span className="text-[8px] sm:text-[9px] tracking-[0.28em] xl:tracking-[0.32em] whitespace-nowrap text-[#D5C9B3]/80 font-sans uppercase font-medium mt-0.5">
               Coffee Bar • Xonqa
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label={t('nav.ariaMain', 'Asosiy navigatsiya')} className="hidden lg:flex items-center gap-8">
+        <nav aria-label={t('nav.ariaMain', 'Asosiy navigatsiya')} className="hidden lg:flex items-center gap-5 xl:gap-7 shrink-0 mx-4">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
               id={`nav-link-${link.id}`}
-              className="text-xs uppercase tracking-[0.2em] text-[#D5C9B3]/90 hover:text-[#F5F1EA] transition-colors duration-200 py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#C59853] hover:after:w-full after:transition-all after:duration-300"
+              className="text-xs uppercase tracking-[0.16em] xl:tracking-[0.2em] whitespace-nowrap text-[#D5C9B3]/90 hover:text-[#F5F1EA] transition-colors duration-200 py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#C59853] hover:after:w-full after:transition-all after:duration-300"
             >
               {link.label}
             </a>
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
         </nav>
 
         {/* Right Actions: Language Switcher + Audio Ambience + Visit Button */}
-        <div className="hidden sm:flex items-center gap-3.5">
+        <div className="hidden sm:flex items-center gap-2.5 xl:gap-3.5 shrink-0">
           {/* Desktop Language Switcher: UZ | RU | EN */}
           <div
             id="desktop-language-switcher"
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
                 ? t('nav.atmosphereActiveTitle', 'Mute café atmosphere soundscape')
                 : t('nav.atmosphereTitle', 'Play whisper-quiet café atmosphere')
             }
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-sans tracking-wider border transition-all duration-300 ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-sans tracking-wider border whitespace-nowrap transition-all duration-300 ${
               audioActive
                 ? 'border-[#C59853]/60 bg-[#C59853]/15 text-[#DDB475]'
                 : 'border-[#29231D] text-[#D5C9B3]/70 hover:text-[#F5F1EA] hover:border-[#3E362D] bg-[#14110E]/60'
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
           <button
             onClick={onOpenReservation}
             id="nav-visit-btn"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-sans uppercase tracking-[0.16em] bg-[#F5F1EA] text-[#0C0A08] font-medium transition-all duration-300 hover:bg-[#DDB475] hover:text-[#0C0A08] shadow-[0_2px_12px_rgba(245,241,234,0.12)] active:scale-[0.98]"
+            className="flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full text-xs font-sans uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap bg-[#F5F1EA] text-[#0C0A08] font-medium transition-all duration-300 hover:bg-[#DDB475] hover:text-[#0C0A08] shadow-[0_2px_12px_rgba(245,241,234,0.12)] active:scale-[0.98]"
           >
             <span>{t('nav.visitUs', 'Visit Us')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

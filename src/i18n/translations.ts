@@ -340,6 +340,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       addToFavorites: "Sevimlilarga qo'shish",
       removeFromFavorites: "Sevimlilardan o'chirish",
       noFavorites: "Hozircha sevimli taomlar yo'q",
+      playVideo: 'Videoni ijro etish',
+      pauseVideo: "Videoni to'xtatish",
+      muteVideo: "Ovozni o'chirish",
+      unmuteVideo: 'Ovozni yoqish',
     },
   },
   ru: {
@@ -681,6 +685,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       addToFavorites: 'В избранное',
       removeFromFavorites: 'Удалить из избранного',
       noFavorites: 'В избранном пока ничего нет',
+      playVideo: 'Воспроизвести видео',
+      pauseVideo: 'Пауза видео',
+      muteVideo: 'Выключить звук',
+      unmuteVideo: 'Включить звук',
     },
   },
   en: {
@@ -1022,6 +1030,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       addToFavorites: 'Add to favorites',
       removeFromFavorites: 'Remove from favorites',
       noFavorites: 'No favorite items yet',
+      playVideo: 'Play video',
+      pauseVideo: 'Pause video',
+      muteVideo: 'Mute video',
+      unmuteVideo: 'Unmute video',
     },
   },
 };

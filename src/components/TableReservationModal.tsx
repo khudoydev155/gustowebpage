@@ -4,6 +4,7 @@ import { X, CheckCircle2, Send, ExternalLink, MessageSquare, Calendar, Clock, Al
 import { CAFE_LOCATIONS } from '../data/coffeeData';
 import { BRAND_CONTACTS, sendReservationToTelegram, generateTelegramBookingText } from '../data/brandInfo';
 import { useLanguage } from '../i18n';
+import { getTelegramUser, triggerHaptic, sendTelegramData, isTelegramWebApp } from '../utils/telegram';
 
 interface TableReservationModalProps {
   isOpen: boolean;
@@ -95,6 +96,18 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
   const [isSending, setIsSending] = useState(false);
   const [autoDeliveryFailed, setAutoDeliveryFailed] = useState(false);
 
+  React.useEffect(() => {
+    if (isOpen) {
+      const tgUser = getTelegramUser();
+      if (tgUser) {
+        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+        if (fullName && !name) {
+          setName(fullName);
+        }
+      }
+    }
+  }, [isOpen]);
+
   const experiences = [
     { id: 'slowCoffee', label: t('reserveModal.expSlow', 'Qahva tatib ko‘rish') },
     { id: 'quietWork', label: t('reserveModal.expQuiet', 'Sokin ishlash / Mutolaa') },
@@ -133,26 +146,35 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
     setPhoneError(!isPhoneValid);
 
     if (!isPhoneValid || !isNameValid) {
+      triggerHaptic('error');
       return;
     }
 
+    triggerHaptic('medium');
     setIsSending(true);
 
     const bookingDate = getEffectiveDate();
+    const payload = {
+      name: name.trim(),
+      phone,
+      date: bookingDate,
+      time,
+      guests,
+      experience: currentExpLabel,
+      locationName: `${currentLocationName} (${BRAND_CONTACTS.address})`,
+    };
+
+    if (isTelegramWebApp()) {
+      sendTelegramData({ action: 'table_reservation', data: payload });
+    }
 
     try {
-      const result = await sendReservationToTelegram({
-        name: name.trim(),
-        phone,
-        date: bookingDate,
-        time,
-        guests,
-        experience: currentExpLabel,
-        locationName: `${currentLocationName} (${BRAND_CONTACTS.address})`,
-      });
+      const result = await sendReservationToTelegram(payload);
       setAutoDeliveryFailed(!result.success);
+      triggerHaptic('success');
     } catch {
       setAutoDeliveryFailed(true);
+      triggerHaptic('warning');
     } finally {
       setIsSending(false);
       setSubmitted(true);

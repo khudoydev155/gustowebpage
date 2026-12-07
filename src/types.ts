@@ -92,6 +92,7 @@ export interface CafeLocation {
     en: string[];
   };
   image: string;
+  video?: string;
   mapCoordinates: {
     lat: number;
     lng: number;
@@ -109,4 +110,6 @@ export interface GalleryImage {
   category: string;
   aspect: string;
   image: string;
+  video?: string;
+  imagePosition?: string;
 }

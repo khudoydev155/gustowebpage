@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Compass } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { SmartVideo } from './SmartVideo';
 
 interface CTASectionProps {
   onFindCafe: () => void;
@@ -17,12 +18,12 @@ export const CTASection: React.FC<CTASectionProps> = ({ onFindCafe, onExploreMen
       className="relative py-20 sm:py-44 bg-[#0A0908] text-[#F5F1EA] overflow-hidden border-t border-[#1C1713]"
     >
       {/* Cinematic Ambient Background */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=85&w=2000&auto=format&fit=crop"
-          alt="Warm tactile coffee atmosphere"
-          className="w-full h-full object-cover object-center brightness-[0.25] contrast-[1.15]"
-          loading="lazy"
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <SmartVideo
+          src="/videos/gustovideo.mp4"
+          poster="/images/gusto-kiosk-night.jpg"
+          ariaLabel="Warm tactile coffee atmosphere at Gusto Coffee"
+          className="w-full h-full object-cover object-center brightness-[0.28] contrast-[1.15]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0908] via-[#0A0908]/70 to-[#0A0908]" />
       </div>

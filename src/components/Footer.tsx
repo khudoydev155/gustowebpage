@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { BRAND_CONTACTS } from '../data/brandInfo';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -145,10 +146,14 @@ export const Footer: React.FC = () => {
               {!subscribed ? (
                 <form onSubmit={handleSubscribe} className="relative">
                   <input
+                    id="footer-newsletter-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('footer.journalPlaceholder', 'Email manzilingizni kiriting')}
+                    aria-label={t('footer.journalPlaceholder', 'Email manzilingizni kiriting')}
                     className="w-full min-h-[40px] sm:min-h-[44px] bg-[#110E0B] border border-[#29231D] rounded-full pl-3.5 sm:pl-4 pr-11 py-2 sm:py-2.5 text-[11px] sm:text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/40 focus:outline-none focus:border-[#C59853]"
                     required
                   />
@@ -199,12 +204,12 @@ export const Footer: React.FC = () => {
                   Yandex Maps
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href={BRAND_CONTACTS.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#DDB475] transition-colors py-0.5"
                 >
-                  Instagram
+                  Instagram (@gusto_coffee_uz)
                 </a>
                 <a
                   href="tel:+998932875484"

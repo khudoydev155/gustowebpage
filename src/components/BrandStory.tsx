@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Quote } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { SmartVideo } from './SmartVideo';
 
 export const BrandStory: React.FC = () => {
   const { t } = useLanguage();
@@ -22,16 +23,22 @@ export const BrandStory: React.FC = () => {
             className="lg:col-span-6 relative"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0A0908] rounded-sm group">
-              <img
-                src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=85&w=1400&auto=format&fit=crop"
-                alt="Slow coffee poured into bespoke ceramic cup on aged wooden counter"
+              <SmartVideo
+                src="/videos/gustovideo2.mp4"
+                poster="/images/gusto-sign-night.jpg"
+                ariaLabel={t('story.eyebrow', 'Bizning hikoyamiz va falsafamiz')}
+                showControls
+                controlsPosition="top-right"
+                playLabel={t('common.playVideo', 'Videoni ijro etish')}
+                pauseLabel={t('common.pauseVideo', "Videoni to'xtatish")}
+                muteLabel={t('common.muteVideo', "Ovozni o'chirish")}
+                unmuteLabel={t('common.unmuteVideo', 'Ovozni yoqish')}
                 className="w-full h-full object-cover object-center brightness-[0.9] contrast-[1.05] group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C09]/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C09]/85 via-transparent to-transparent pointer-events-none" />
 
               {/* Floating Quote Stamp */}
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-4 sm:p-6 bg-[#0C0A08]/90 backdrop-blur-md border border-[#29231D] rounded-sm">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-4 sm:p-6 bg-[#0C0A08]/90 backdrop-blur-md border border-[#29231D] rounded-sm pointer-events-none">
                 <Quote className="w-4 sm:w-5 h-4 sm:h-5 text-[#C59853] mb-1.5 sm:mb-2 opacity-80" />
                 <p className="font-serif italic text-sm sm:text-lg text-[#FCFAF7] leading-snug">
                   {t(

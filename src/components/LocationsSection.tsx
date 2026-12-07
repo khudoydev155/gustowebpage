@@ -4,6 +4,7 @@ import { CAFE_LOCATIONS } from '../data/coffeeData';
 import { CafeLocation } from '../types';
 import { MapPin, Phone, Clock, Compass, Calendar, Check, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { SmartVideo } from './SmartVideo';
 
 interface LocationsSectionProps {
   onReserveTable: (locationId?: string) => void;
@@ -174,13 +175,28 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({ onReserveTab
 
         {/* Selected Location Architectural View */}
         <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-sm bg-[#14110E] border border-[#29231D]">
-          <img
-            src={selectedLocation.image}
-            alt={selectedLocation.name}
-            className="w-full h-full object-cover object-center brightness-[0.82] contrast-[1.08]"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-transparent to-black/30" />
+          {selectedLocation.video ? (
+            <SmartVideo
+              src={selectedLocation.video}
+              poster={selectedLocation.image}
+              ariaLabel={selectedLocation.name}
+              showControls
+              controlsPosition="top-right"
+              playLabel={t('common.playVideo', 'Videoni ijro etish')}
+              pauseLabel={t('common.pauseVideo', "Videoni to'xtatish")}
+              muteLabel={t('common.muteVideo', "Ovozni o'chirish")}
+              unmuteLabel={t('common.unmuteVideo', 'Ovozni yoqish')}
+              className="w-full h-full object-cover object-[center_40%] brightness-[0.84] contrast-[1.08]"
+            />
+          ) : (
+            <img
+              src={selectedLocation.image}
+              alt={selectedLocation.name}
+              className="w-full h-full object-cover object-[center_40%] brightness-[0.82] contrast-[1.08]"
+              loading="lazy"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-transparent to-black/30 pointer-events-none" />
 
           <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-4">
             <div>

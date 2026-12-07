@@ -18,12 +18,17 @@ import { TableReservationModal } from './components/TableReservationModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { FullMenuModal } from './components/FullMenuModal';
 import { SignatureProduct } from './types';
+import { initTelegramWebApp } from './utils/telegram';
 
 export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<SignatureProduct | null>(null);
   const [reservationOpen, setReservationOpen] = useState(false);
   const [reservationLocationId, setReservationLocationId] = useState<string | undefined>(undefined);
   const [fullCarteOpen, setFullCarteOpen] = useState(false);
+
+  React.useEffect(() => {
+    initTelegramWebApp();
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);

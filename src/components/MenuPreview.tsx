@@ -49,12 +49,12 @@ const CATEGORY_ICONS: Record<string, React.FC<{ className?: string }>> = {
 };
 
 const CATEGORY_IMAGES: Record<string, string> = {
-  'issiq-kofe': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop',
+  'issiq-kofe': '/images/gusto-cup.jpg',
   'muzli-kofe': 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=800&auto=format&fit=crop',
   'molochniy': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=800&auto=format&fit=crop',
   'moxito': 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=800&auto=format&fit=crop',
   'mevali-choy': 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=800&auto=format&fit=crop',
-  'oddiy-choy': 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop',
+  'oddiy-choy': '/images/gusto-tea-pour.jpg',
   'ne-kofe': 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?q=80&w=800&auto=format&fit=crop',
   'sharbatlar': 'https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=800&auto=format&fit=crop',
   'hot-dog': 'https://images.unsplash.com/photo-1619740455993-9e612b1af08a?q=80&w=800&auto=format&fit=crop',

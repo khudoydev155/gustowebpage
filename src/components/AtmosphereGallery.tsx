@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ATMOSPHERE_IMAGES } from '../data/coffeeData';
 import { useLanguage } from '../i18n';
+import { SmartVideo } from './SmartVideo';
 
 export const AtmosphereGallery: React.FC = () => {
   const { t, localize } = useLanguage();
@@ -17,9 +18,9 @@ export const AtmosphereGallery: React.FC = () => {
       case 3:
         return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-[4/5]';
       case 4:
-        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-square';
+        return 'col-span-12 sm:col-span-12 lg:col-span-4 aspect-[4/3] sm:aspect-[16/9] lg:aspect-square';
       case 5:
-        return 'col-span-12 sm:col-span-6 lg:col-span-12 aspect-[16/9] sm:aspect-[21/9]';
+        return 'col-span-12 sm:col-span-12 lg:col-span-12 aspect-[16/9] sm:aspect-[21/9]';
       default:
         return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-[4/5]';
     }
@@ -78,16 +79,31 @@ export const AtmosphereGallery: React.FC = () => {
                 index
               )} group relative overflow-hidden bg-[#13100D] border border-[#29231D] hover:border-[#C59853]/50 transition-colors rounded-sm`}
             >
-              <img
-                src={item.image}
-                alt={localize(item.title)}
-                className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out brightness-[0.85] contrast-[1.05]"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08]/90 via-[#0C0A08]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              {item.video ? (
+                <SmartVideo
+                  src={item.video}
+                  poster={item.image}
+                  ariaLabel={localize(item.title)}
+                  showControls
+                  controlsPosition="top-right"
+                  playLabel={t('common.playVideo', 'Videoni ijro etish')}
+                  pauseLabel={t('common.pauseVideo', "Videoni to'xtatish")}
+                  muteLabel={t('common.muteVideo', "Ovozni o'chirish")}
+                  unmuteLabel={t('common.unmuteVideo', 'Ovozni yoqish')}
+                  className={`w-full h-full object-cover ${item.imagePosition || 'object-center'} transform group-hover:scale-105 transition-transform duration-700 ease-out brightness-[0.88] contrast-[1.05]`}
+                />
+              ) : (
+                <img
+                  src={item.image}
+                  alt={localize(item.title)}
+                  className={`w-full h-full object-cover ${item.imagePosition || 'object-center'} transform group-hover:scale-105 transition-transform duration-700 ease-out brightness-[0.85] contrast-[1.05]`}
+                  loading="lazy"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08]/90 via-[#0C0A08]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity pointer-events-none" />
 
               {/* Caption Overlay */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col justify-end">
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col justify-end pointer-events-none">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C59853] font-sans mb-1.5 block">
                   {t(`atmosphere.cat.${item.category}`, item.category)}
                 </span>

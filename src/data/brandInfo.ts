@@ -20,7 +20,7 @@ export const BRAND_CONTACTS = {
   telegramGroupId: '-5392092158',
 
   // Social
-  instagramUrl: 'https://instagram.com',
+  instagramUrl: 'https://www.instagram.com/gusto_coffee_uz/',
 };
 
 export interface TelegramReservationPayload {

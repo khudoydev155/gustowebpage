@@ -345,6 +345,10 @@ export interface TranslationDictionary {
     addToFavorites?: string;
     removeFromFavorites?: string;
     noFavorites?: string;
+    playVideo?: string;
+    pauseVideo?: string;
+    muteVideo?: string;
+    unmuteVideo?: string;
   };
 }
 

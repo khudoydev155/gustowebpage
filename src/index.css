@@ -27,13 +27,15 @@
     background-color: #0C0A08;
     color: #F5F1EA;
     overflow-x: hidden;
-    max-width: 100vw;
+    overflow-x: clip;
+    max-width: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     overflow-x: hidden;
-    max-width: 100vw;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, .font-serif {

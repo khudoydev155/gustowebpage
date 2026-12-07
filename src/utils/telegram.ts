@@ -101,12 +101,14 @@ export function initTelegramWebApp() {
   try {
     tg.ready();
     tg.expand();
-    // Set Gusto Coffee brand header & background color
-    if (tg.setHeaderColor) {
-      tg.setHeaderColor('#0C0A08');
-    }
-    if (tg.setBackgroundColor) {
-      tg.setBackgroundColor('#0C0A08');
+    // Only invoke Telegram theme color APIs inside an actual Telegram Mini App (v6.1+)
+    if (isTelegramWebApp()) {
+      if (tg.setHeaderColor) {
+        tg.setHeaderColor('#0C0A08');
+      }
+      if (tg.setBackgroundColor) {
+        tg.setBackgroundColor('#0C0A08');
+      }
     }
   } catch (err) {
     console.debug('Telegram WebApp init notice:', err);

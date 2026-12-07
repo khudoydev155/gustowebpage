@@ -10,19 +10,19 @@ export const AtmosphereGallery: React.FC = () => {
   const getColSpanClass = (index: number) => {
     switch (index) {
       case 0:
-        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-[4/5]';
+        return 'col-span-12 sm:col-span-5 lg:col-span-4 aspect-[4/3] sm:aspect-auto sm:h-[340px] lg:h-[420px]';
       case 1:
-        return 'col-span-12 sm:col-span-6 lg:col-span-8 aspect-[16/10] sm:aspect-auto sm:h-[380px]';
+        return 'col-span-12 sm:col-span-7 lg:col-span-8 aspect-[4/3] sm:aspect-auto sm:h-[340px] lg:h-[420px]';
       case 2:
-        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-square';
+        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-auto sm:h-[360px] lg:h-[440px]';
       case 3:
-        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-[4/5]';
+        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/5] sm:aspect-auto sm:h-[360px] lg:h-[440px]';
       case 4:
-        return 'col-span-12 sm:col-span-12 lg:col-span-4 aspect-[4/3] sm:aspect-[16/9] lg:aspect-square';
+        return 'col-span-12 sm:col-span-5 lg:col-span-4 aspect-[4/5] sm:aspect-auto sm:h-[340px] lg:h-[440px]';
       case 5:
-        return 'col-span-12 sm:col-span-12 lg:col-span-12 aspect-[16/9] sm:aspect-[21/9]';
+        return 'col-span-12 sm:col-span-7 lg:col-span-12 aspect-[4/3] sm:aspect-auto sm:h-[340px] lg:h-auto lg:aspect-[21/9]';
       default:
-        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-[4/5]';
+        return 'col-span-12 sm:col-span-6 lg:col-span-4 aspect-[4/3] sm:aspect-auto sm:h-[360px] lg:h-[420px]';
     }
   };
 
@@ -100,10 +100,10 @@ export const AtmosphereGallery: React.FC = () => {
                   loading="lazy"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08]/90 via-[#0C0A08]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08]/95 via-[#0C0A08]/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity pointer-events-none" />
 
               {/* Caption Overlay */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col justify-end pointer-events-none">
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-end pointer-events-none">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C59853] font-sans mb-1.5 block">
                   {t(`atmosphere.cat.${item.category}`, item.category)}
                 </span>

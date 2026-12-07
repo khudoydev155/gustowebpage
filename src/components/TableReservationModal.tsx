@@ -97,16 +97,27 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
   const [autoDeliveryFailed, setAutoDeliveryFailed] = useState(false);
 
   React.useEffect(() => {
-    if (isOpen) {
-      const tgUser = getTelegramUser();
-      if (tgUser) {
-        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-        if (fullName && !name) {
-          setName(fullName);
-        }
+    if (!isOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    const tgUser = getTelegramUser();
+    if (tgUser) {
+      const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+      if (fullName && !name) {
+        setName(fullName);
       }
     }
-  }, [isOpen]);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const experiences = [
     { id: 'slowCoffee', label: t('reserveModal.expSlow', 'Qahva tatib ko‘rish') },
@@ -309,13 +320,13 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                   </label>
                   <span className="text-[9px] text-[#D5C9B3]/50 font-sans">Ixtiyoriy</span>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {experiences.map((exp) => (
                     <button
                       type="button"
                       key={exp.id}
                       onClick={() => setExperience(exp.id)}
-                      className={`p-2 text-center border rounded-lg text-[11px] font-sans transition-all min-h-[38px] flex items-center justify-center ${
+                      className={`px-3 py-2.5 text-center border rounded-lg text-xs font-sans transition-all min-h-[44px] flex items-center justify-center ${
                         experience === exp.id
                           ? 'border-[#C59853] bg-[#C59853]/15 text-[#DDB475] font-medium'
                           : 'border-[#29231D] bg-[#0E0C09] text-[#D5C9B3]/70 hover:border-[#3E362D]'
@@ -379,7 +390,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                       value={customDate}
                       onChange={(e) => setCustomDate(e.target.value)}
                       aria-label={t('reserveModal.dateLabel', 'Sana')}
-                      className="w-full min-h-[44px] bg-[#0E0C09] border border-[#C59853] rounded-sm px-3.5 py-2 text-xs text-[#F5F1EA] focus:outline-none [color-scheme:dark]"
+                      className="w-full min-h-[44px] bg-[#0E0C09] border border-[#C59853] rounded-sm px-3.5 py-2 text-base sm:text-xs text-[#F5F1EA] focus:outline-none [color-scheme:dark]"
                       required
                     />
                   </div>
@@ -397,7 +408,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                     aria-label={t('reserveModal.timeLabel', 'Vaqt')}
-                    className="w-full min-h-[44px] bg-[#0E0C09] border border-[#29231D] rounded-sm px-3 py-2 text-xs text-[#F5F1EA] focus:outline-none focus:border-[#C59853] cursor-pointer"
+                    className="w-full min-h-[44px] bg-[#0E0C09] border border-[#29231D] rounded-sm px-3 py-2 text-base sm:text-xs text-[#F5F1EA] focus:outline-none focus:border-[#C59853] cursor-pointer"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot} className="bg-[#13100D] text-[#F5F1EA]">
@@ -415,7 +426,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
                     aria-label={t('reserveModal.partyLabel', 'Mehmonlar soni')}
-                    className="w-full min-h-[44px] bg-[#0E0C09] border border-[#29231D] rounded-sm px-3 py-2 text-xs text-[#F5F1EA] focus:outline-none focus:border-[#C59853] cursor-pointer"
+                    className="w-full min-h-[44px] bg-[#0E0C09] border border-[#29231D] rounded-sm px-3 py-2 text-base sm:text-xs text-[#F5F1EA] focus:outline-none focus:border-[#C59853] cursor-pointer"
                   >
                     {guestOptions.map((opt) => (
                       <option key={opt.value} value={opt.value} className="bg-[#13100D] text-[#F5F1EA]">
@@ -451,7 +462,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                     aria-describedby={nameError ? 'reservation-name-error' : undefined}
                     className={`w-full min-h-[44px] bg-[#0E0C09] border ${
                       nameError ? 'border-red-500/80 focus:border-red-500' : 'border-[#29231D] focus:border-[#C59853]'
-                    } rounded-sm px-3.5 py-2.5 text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/30 focus:outline-none transition-colors`}
+                    } rounded-sm px-3.5 py-2.5 text-base sm:text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/30 focus:outline-none transition-colors`}
                     required
                   />
                   {nameError && (
@@ -486,7 +497,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
                     aria-describedby={phoneError ? 'reservation-phone-error' : undefined}
                     className={`w-full min-h-[44px] bg-[#0E0C09] border ${
                       phoneError ? 'border-red-500/80 focus:border-red-500' : 'border-[#29231D] focus:border-[#C59853]'
-                    } rounded-sm px-3.5 py-2.5 text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/30 focus:outline-none transition-colors`}
+                    } rounded-sm px-3.5 py-2.5 text-base sm:text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/30 focus:outline-none transition-colors`}
                     required
                   />
                   {phoneError && (

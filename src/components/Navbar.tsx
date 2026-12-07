@@ -24,13 +24,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock background scroll when mobile drawer is active
+  // Lock background scroll and allow Escape to close when mobile drawer is active
   useEffect(() => {
     if (mobileMenuOpen) {
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setMobileMenuOpen(false);
+      };
+      window.addEventListener('keydown', handleKeyDown);
       return () => {
         document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
       };
     }
   }, [mobileMenuOpen]);
@@ -59,19 +64,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
       id="main-navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-[#0C0A08]/92 backdrop-blur-md py-3.5 border-b border-[#29231D]/80 shadow-[0_10px_30px_rgba(0,0,0,0.4)]'
-          : 'bg-gradient-to-b from-[#0C0A08]/90 via-[#0C0A08]/40 to-transparent py-6'
+          ? 'bg-[#0C0A08]/92 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#29231D]/80 shadow-[0_10px_30px_rgba(0,0,0,0.4)]'
+          : 'bg-gradient-to-b from-[#0C0A08]/90 via-[#0C0A08]/40 to-transparent py-4 sm:py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-8 lg:px-12 flex items-center justify-between gap-2">
         {/* Brand Identity: Official Logo Medallion + Wordmark */}
         <a
           href="#"
           id="brand-logo"
           aria-label="Gusto Coffee Home"
-          className="group flex items-center gap-2.5 sm:gap-3.5 shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C59853]"
+          className="group flex items-center gap-2 sm:gap-3.5 shrink-0 min-w-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C59853]"
         >
-          <div className="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <div className="relative w-7 h-7 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <img
               src="/logo-mark.svg"
               alt="Gusto Coffee Brand Logo"
@@ -81,11 +86,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
               loading="eager"
             />
           </div>
-          <div className="flex flex-col items-start">
-            <span className="font-serif text-lg sm:text-2xl tracking-[0.16em] text-[#F5F1EA] font-semibold transition-colors duration-300 group-hover:text-[#DDB475] leading-none">
+          <div className="flex flex-col items-start min-w-0">
+            <span className="font-serif text-base sm:text-2xl tracking-[0.12em] sm:tracking-[0.16em] text-[#F5F1EA] font-semibold transition-colors duration-300 group-hover:text-[#DDB475] leading-none">
               GUSTO
             </span>
-            <span className="text-[8px] sm:text-[9px] tracking-[0.28em] xl:tracking-[0.32em] whitespace-nowrap text-[#D5C9B3]/80 font-sans uppercase font-medium mt-0.5">
+            <span className="text-[7px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.28em] xl:tracking-[0.32em] whitespace-nowrap text-[#D5C9B3]/80 font-sans uppercase font-medium mt-0.5">
               Coffee Bar • Xonqa
             </span>
           </div>
@@ -188,8 +193,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
         </div>
 
         {/* Mobile Header Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
-          {/* Mobile compact language buttons with min 44px touch target */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0 lg:hidden">
+          {/* Mobile compact language buttons */}
           <div
             id="mobile-quick-language-switcher"
             role="group"
@@ -203,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
                 onClick={() => setLanguage(item.code)}
                 aria-label={`Switch language to ${item.aria}`}
                 aria-pressed={language === item.code}
-                className={`min-h-[44px] min-w-[34px] px-1.5 flex items-center justify-center rounded-full text-[10px] uppercase font-medium transition-all ${
+                className={`min-h-[36px] min-w-[26px] px-1.5 flex items-center justify-center rounded-full text-[10px] uppercase font-medium transition-all ${
                   language === item.code
                     ? 'bg-[#F5F1EA] text-[#0C0A08] font-semibold'
                     : 'text-[#D5C9B3]/70 hover:text-[#F5F1EA]'
@@ -220,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
               id="mobile-favorites-btn"
               title={t('common.favorites', 'Sevimlilar')}
               aria-label={`${t('common.favorites', 'Sevimlilar')} (${favoritesCount})`}
-              className="min-h-[44px] min-w-[36px] flex items-center justify-center text-[#DDB475] relative"
+              className="min-h-[44px] min-w-[34px] flex items-center justify-center text-[#DDB475] relative"
             >
               <Heart className="w-4 h-4 fill-[#DDB475]" />
               <span className="absolute top-1.5 right-0 text-[8px] bg-[#C59853] text-[#0C0A08] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center">
@@ -233,7 +238,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
             onClick={handleAudioToggle}
             id="mobile-ambient-toggle"
             aria-label={t('nav.ariaToggleAudio', 'Fon musiqasini yoqish/oʻchirish')}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#D5C9B3]/80 hover:text-[#F5F1EA]"
+            className="min-h-[44px] min-w-[38px] flex items-center justify-center text-[#D5C9B3]/80 hover:text-[#F5F1EA]"
           >
             {audioActive ? (
               <Volume2 className="w-4 h-4 text-[#DDB475]" />
@@ -246,7 +251,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             id="mobile-menu-toggle-btn"
             aria-label={t('nav.ariaToggleMenu', 'Menyuni ochish/yopish')}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-[#F5F1EA] hover:bg-[#1C1713] transition-colors"
+            className="min-h-[44px] min-w-[40px] flex items-center justify-center rounded-md text-[#F5F1EA] hover:bg-[#1C1713] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -319,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
             </div>
           </div>
 
-          <div className="pt-6 sm:pt-8 border-t border-[#29231D] flex flex-col gap-3 sm:gap-4 mt-6">
+          <div className="pt-6 sm:pt-8 pb-4 border-t border-[#29231D] flex flex-col gap-3 sm:gap-4 mt-6">
             <div className="flex items-center justify-between text-xs text-[#D5C9B3]/80">
               <span>{t('common.district', 'Xonqa tumani')}</span>
               <span className="text-emerald-400 flex items-center gap-1.5">
@@ -339,11 +344,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation, onOpenFavorit
             </button>
             <p className="text-[11px] text-center text-[#D5C9B3]/70">
               {t('hero.locationValue', "Xonqa tumani, Xalqlar do'stligi ko'chasi, 3")} •{' '}
-              <a href="tel:+998932875484" className="hover:text-[#DDB475]">
+              <a href="tel:+998932875484" className="hover:text-[#DDB475] whitespace-nowrap">
                 +998 93 287 54 84
               </a>
             </p>
-            <div className="flex items-center justify-center gap-3 text-[11px] text-[#D5C9B3]/70">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-[#D5C9B3]/70">
               <a
                 href="https://t.me/gustobronbot"
                 target="_blank"

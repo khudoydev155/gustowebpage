@@ -154,7 +154,7 @@ export const Footer: React.FC = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('footer.journalPlaceholder', 'Email manzilingizni kiriting')}
                     aria-label={t('footer.journalPlaceholder', 'Email manzilingizni kiriting')}
-                    className="w-full min-h-[40px] sm:min-h-[44px] bg-[#110E0B] border border-[#29231D] rounded-full pl-3.5 sm:pl-4 pr-11 py-2 sm:py-2.5 text-[11px] sm:text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/40 focus:outline-none focus:border-[#C59853]"
+                    className="w-full min-h-[44px] bg-[#110E0B] border border-[#29231D] rounded-full pl-4 pr-11 py-2 sm:py-2.5 text-base sm:text-xs text-[#F5F1EA] placeholder-[#D5C9B3]/40 focus:outline-none focus:border-[#C59853]"
                     required
                   />
                   <button

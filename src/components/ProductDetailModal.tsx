@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, Droplets, Mountain, Flame, Compass, Heart } from 'lucide-react';
 import { SignatureProduct } from '../types';
@@ -20,6 +20,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const { isFavorite, toggleFavorite } = useFavorites();
 
   const notes = product ? (product.notes[language] || product.notes.uz || product.notes.en || []) : [];
+
+  useEffect(() => {
+    if (!product) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [product, onClose]);
 
   return (
     <AnimatePresence>

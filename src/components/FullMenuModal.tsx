@@ -190,7 +190,7 @@ export const FullMenuModal: React.FC<FullMenuModalProps> = ({
                       'menuModal.searchPlaceholder',
                       "Taom yoki ichimlik qidiring..."
                     )}
-                    className="w-full min-h-[42px] pl-10 pr-9 py-2 bg-[#1A1410] border border-[#2A231C] rounded-full text-xs text-[#FCFAF7] placeholder:text-[#D5C9B3]/40 focus:outline-none focus:border-[#C59853] transition-colors"
+                    className="w-full min-h-[42px] pl-10 pr-9 py-2 bg-[#1A1410] border border-[#2A231C] rounded-full text-base sm:text-xs text-[#FCFAF7] placeholder:text-[#D5C9B3]/40 focus:outline-none focus:border-[#C59853] transition-colors"
                   />
                   {searchQuery && (
                     <button
